@@ -2,6 +2,10 @@ using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 
+public struct CharacterInitFlag : IComponentData, IEnableableComponent
+{
+}
+
 public struct CharacterMoveDirection : IComponentData
 {
 	public float2 value;
@@ -21,6 +25,7 @@ public class CharacterAuthoring : MonoBehaviour
 		public override void Bake(CharacterAuthoring authoring)
 		{
 			Entity entity = GetEntity(TransformUsageFlags.Dynamic);
+			AddComponent<CharacterInitFlag>(entity);
 			AddComponent(entity, new CharacterMoveDirection());
 			AddComponent(entity, new CharacterMoveSpeed
 			{

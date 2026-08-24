@@ -2,9 +2,9 @@ using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 
-public struct PlayerTag : IComponentData
+public struct PlayerInputData : IComponentData
 {
-
+	public float2 inputDirection;
 }
 
 public class PlayerAuthoring : MonoBehaviour
@@ -14,7 +14,7 @@ public class PlayerAuthoring : MonoBehaviour
 		public override void Bake(PlayerAuthoring authoring)
 		{
 			Entity entity = GetEntity(TransformUsageFlags.Dynamic);
-			AddComponent<PlayerTag>(entity);
+			AddComponent<PlayerInputData>(entity);
 		}
 	}
 }
