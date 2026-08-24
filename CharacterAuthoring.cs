@@ -1,5 +1,6 @@
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Rendering;
 using UnityEngine;
 
 public struct CharacterInitFlag : IComponentData, IEnableableComponent
@@ -12,6 +13,12 @@ public struct CharacterMoveDirection : IComponentData
 }
 
 public struct CharacterMoveSpeed : IComponentData
+{
+	public float value;
+}
+
+[MaterialProperty("_FacingDirection")]
+public struct FacingDirectionOverride : IComponentData
 {
 	public float value;
 }
@@ -30,6 +37,10 @@ public class CharacterAuthoring : MonoBehaviour
 			AddComponent(entity, new CharacterMoveSpeed
 			{
 				value = authoring.moveSpeed,
+			});
+			AddComponent(entity, new FacingDirectionOverride
+			{
+				value = 1,
 			});
 		}
 	}
